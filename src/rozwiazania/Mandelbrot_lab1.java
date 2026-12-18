@@ -7,7 +7,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-public class Mandelbrot {
+public class Mandelbrot_lab1 {
 
     // Domyślne parametry zbioru Mandelbrota
     private static final double MIN_REAL = -2.1;
