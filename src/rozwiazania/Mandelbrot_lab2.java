@@ -3,6 +3,7 @@ package rozwiazania;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
+import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.concurrent.ExecutionException;
@@ -354,6 +355,9 @@ public class Mandelbrot_lab2 {
     }
 
     public static void main(String[] args) throws IOException {
+        File wyniki = new File("src/rozwiazania/wyniki");
+        wyniki.mkdirs();
+
         int[] sizes = {16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192};
 
         int[] blockSizes = {4, 8, 16, 32, 64, 128};
@@ -406,7 +410,7 @@ public class Mandelbrot_lab2 {
 
         String filename = "mandelbrot_blocks.csv";
 
-        try (PrintWriter writer = new PrintWriter(filename)) {
+        try (PrintWriter writer = new PrintWriter(new File(wyniki, filename))) {
 
             writer.println("size,pixels,block_size,average_time_s");
 

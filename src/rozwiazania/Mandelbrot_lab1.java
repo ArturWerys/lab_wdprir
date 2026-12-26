@@ -3,8 +3,6 @@ package rozwiazania;
 import javax.imageio.ImageIO;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
-import java.awt.image.DataBuffer;
-import java.awt.image.DataBufferInt;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -57,8 +55,6 @@ public class Mandelbrot_lab1 {
 
        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 
-       int[] pixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
-
         // Korzystając z ciągu arytmetycznego obliczam odległości między kolejnymi pikselami
         // (dla liczb zespolonych, bo one nie idą taką numeracją jak piksele 0,1,2,...)
 
@@ -89,8 +85,7 @@ public class Mandelbrot_lab1 {
                             0.75f);
                 }
 
-                int index = h * width + w;
-                pixels[index] = color.getRGB();
+                image.setRGB(w, h, color.getRGB());
 
             }
         }
@@ -113,6 +108,10 @@ public class Mandelbrot_lab1 {
     }
 
     public static void main(String[] args) throws IOException {
+        File obrazy = new File("src/rozwiazania/pictures");
+        File wyniki = new File("src/rozwiazania/wyniki");
+        obrazy.mkdirs();
+        wyniki.mkdirs();
 
         // Przykładowy obraz
         BufferedImage image = generateImage(
@@ -121,7 +120,7 @@ public class Mandelbrot_lab1 {
                 MIN_IMAG, MAX_IMAG,
                 MAX_ITERATIONS);
 
-        ImageIO.write(image, "png", new File("mandelbrot.png"));
+        ImageIO.write(image, "png", new File(obrazy, "mandelbrot.png"));
 
         // Test
         int[] sizes = {16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192};
@@ -137,7 +136,7 @@ public class Mandelbrot_lab1 {
                     MAX_ITERATIONS);
         }
 
-        try (PrintWriter writer = new PrintWriter("mandelbrot.csv")) {
+        try (PrintWriter writer = new PrintWriter(new File(wyniki, "mandelbrot.csv"))) {
 
             writer.println("size,pixels,average_time_s");
             for(int size:sizes){
